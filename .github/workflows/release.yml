@@ -36,7 +36,7 @@ jobs:
           "LIBCLANG_PATH=$env:RUNNER_TEMP/clang/runtimes/win-x64/native" >> $env:GITHUB_ENV
       - name: Restore vcpkg cache
         id: vcpkg-cache
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: |
             vcpkg_installed
@@ -50,7 +50,7 @@ jobs:
           vcpkg install --triplet=x64-windows-v3-static-md-release --overlay-triplets="$PWD/triplets" --overlay-ports="$PWD/vcpkg-overlays" --x-install-root="$PWD/vcpkg_installed"
       - name: Save vcpkg cache
         if: steps.vcpkg-cache.outputs.cache-hit != 'true'
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: |
             vcpkg_installed
